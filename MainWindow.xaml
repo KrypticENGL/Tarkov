@@ -89,6 +89,10 @@
                                         ShowViewCube="True"
                                         CameraMode="Inspect"
                                         CameraRotationMode="Trackball"
+                                        RotateGesture="RightClick"
+                                        RotateGesture2="LeftClick"
+                                        PanGesture="MiddleClick"
+                                        PanGesture2="Shift+RightClick"
                                         Background="#0F172A">
 
                     <!-- Default Viewport Lighting -->
@@ -265,6 +269,14 @@
                                 <ComboBoxItem Content="Pitch Black"/>
                                 <ComboBoxItem Content="Studio Gradient"/>
                             </ComboBox>
+
+                            <!-- Mouse Control Mode -->
+                            <TextBlock Text="Mouse Control Mode:" Style="{StaticResource InfoLabelStyle}" Margin="0,8,0,2"/>
+                            <ComboBox x:Name="comboMouseMode" SelectionChanged="ComboMouseMode_SelectionChanged" Background="{StaticResource BgCardBrush}" Foreground="{StaticResource TextPrimaryBrush}" Padding="6,4">
+                                <ComboBoxItem Content="Right-Click Rotate / Left-Click Pan" IsSelected="True"/>
+                                <ComboBoxItem Content="Left-Click Rotate / Right-Click Pan"/>
+                                <ComboBoxItem Content="Both Left &amp; Right Click Rotate"/>
+                            </ComboBox>
                         </StackPanel>
                     </Border>
 
@@ -285,7 +297,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Controls: Left Click Drag = Orbit  |  Right Click Drag = Pan  |  Wheel = Zoom" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                    <TextBlock x:Name="txtControlHints" Text="Controls: Right-Click Drag = Rotate  |  Left-Click Drag = Pan  |  Wheel = Zoom" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                 </StackPanel>
             </Grid>
         </Border>

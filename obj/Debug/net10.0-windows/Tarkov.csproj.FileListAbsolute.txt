@@ -31,3 +31,4 @@ E:\Tarkov\obj\Debug\net10.0-windows\Tarkov.genruntimeconfig.cache
 E:\Tarkov\obj\Debug\net10.0-windows\ref\Tarkov.dll
 E:\Tarkov\obj\Debug\net10.0-windows\Styles\DarkTheme.baml
 E:\Tarkov\obj\Debug\net10.0-windows\App.baml
+E:\Tarkov\obj\Debug\net10.0-windows\Tarkov.sourcelink.json

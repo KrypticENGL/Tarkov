@@ -413,6 +413,40 @@ namespace Tarkov
             }
         }
 
+        private void ComboMouseMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (comboMouseMode == null || helixViewport == null) return;
+
+            int index = comboMouseMode.SelectedIndex;
+            switch (index)
+            {
+                case 0: // Right-Click Rotate / Left-Click Pan
+                    helixViewport.RotateGesture = new MouseGesture(MouseAction.RightClick);
+                    helixViewport.RotateGesture2 = new MouseGesture(MouseAction.None);
+                    helixViewport.PanGesture = new MouseGesture(MouseAction.LeftClick);
+                    helixViewport.PanGesture2 = new MouseGesture(MouseAction.MiddleClick);
+                    if (txtControlHints != null)
+                        txtControlHints.Text = "Controls: Right-Click Drag = Rotate  |  Left-Click Drag = Pan  |  Wheel = Zoom";
+                    break;
+                case 1: // Left-Click Rotate / Right-Click Pan
+                    helixViewport.RotateGesture = new MouseGesture(MouseAction.LeftClick);
+                    helixViewport.RotateGesture2 = new MouseGesture(MouseAction.None);
+                    helixViewport.PanGesture = new MouseGesture(MouseAction.RightClick);
+                    helixViewport.PanGesture2 = new MouseGesture(MouseAction.MiddleClick);
+                    if (txtControlHints != null)
+                        txtControlHints.Text = "Controls: Left-Click Drag = Rotate  |  Right-Click Drag = Pan  |  Wheel = Zoom";
+                    break;
+                case 2: // Both Left & Right Click Rotate
+                    helixViewport.RotateGesture = new MouseGesture(MouseAction.RightClick);
+                    helixViewport.RotateGesture2 = new MouseGesture(MouseAction.LeftClick);
+                    helixViewport.PanGesture = new MouseGesture(MouseAction.MiddleClick);
+                    helixViewport.PanGesture2 = new MouseGesture(MouseAction.LeftClick, ModifierKeys.Shift);
+                    if (txtControlHints != null)
+                        txtControlHints.Text = "Controls: Right or Left Click Drag = Rotate  |  Middle / Shift+Click Drag = Pan  |  Wheel = Zoom";
+                    break;
+            }
+        }
+
         private void Window_DragOver(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
