@@ -33,7 +33,45 @@ namespace Tarkov
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             SampleModelGenerator.EnsureSampleFilesExist();
-            LoadPresetSample("Teapot");
+            LoadPresetSample("Sphere");
+        }
+
+        private void ComboPubgWeapons_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (comboPubgWeapons?.SelectedItem is ComboBoxItem item && item.Tag is string key)
+            {
+                LoadPubgWeapon(key);
+            }
+        }
+
+        private void LoadPubgWeapon(string key)
+        {
+            if (!PubgWeaponCatalog.Weapons.TryGetValue(key, out var meta))
+                return;
+
+            var modelGroup = PubgWeaponCatalog.GenerateWeaponMesh(key);
+            if (modelGroup != null)
+            {
+                _currentRawModel = modelGroup;
+                _currentMaterialColor = meta.ThemeColor;
+                _loaderService.ApplyMaterial(_currentRawModel, _currentMaterialColor, Colors.White, sliderOpacity.Value);
+                
+                DisplayModel(_currentRawModel);
+
+                var tempFile = new FileInfo(AppDomain.CurrentDomain.BaseDirectory);
+                var info = _loaderService.ExtractModelInfo(meta.RealWorldName, tempFile, _currentRawModel);
+                info.FileName = $"[PUBG] {meta.InGameName} ({meta.RealWorldName})";
+                info.FileFormat = "REAL-WORLD 3D MESH";
+
+                UpdateModelStats(info);
+
+                if (txtGunRealName != null) txtGunRealName.Text = meta.RealWorldName;
+                if (txtGunCaliber != null) txtGunCaliber.Text = $"Caliber: {meta.Caliber}";
+                if (txtGunCategory != null) txtGunCategory.Text = $"Category: {meta.Category}";
+                if (txtGunLength != null) txtGunLength.Text = $"Real-World Length: {meta.RealWorldLengthMm} mm | Range: {meta.EffectiveRangeMeters}m";
+
+                txtStatus.Text = $"Loaded PUBG Gun: {meta.InGameName} - {meta.RealWorldName} ({meta.Caliber})";
+            }
         }
 
         #region Model Loading Logic
@@ -144,6 +182,12 @@ namespace Tarkov
                 info.FileFormat = "PROCEDURAL MESH";
 
                 UpdateModelStats(info);
+
+                if (txtGunRealName != null) txtGunRealName.Text = $"Sample {presetName}";
+                if (txtGunCaliber != null) txtGunCaliber.Text = "Type: 3D Procedural Mesh";
+                if (txtGunCategory != null) txtGunCategory.Text = "Category: Geometric Primitive";
+                if (txtGunLength != null) txtGunLength.Text = "Origin: Procedural Mesh Generator";
+
                 txtStatus.Text = $"Loaded preset sample model: {presetName}.";
             }
         }

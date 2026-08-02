@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Tarkov")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6490643d26417422f9ee3165f99957a92899dc42")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3318581040ba0e343a83da8a38b93004dba407a2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Tarkov")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Tarkov")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\Tarkov\\Tarkov.csproj": {}
+    "e:\\Tarkov\\Tarkov.csproj": {}
   },
   "projects": {
-    "E:\\Tarkov\\Tarkov.csproj": {
+    "e:\\Tarkov\\Tarkov.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\Tarkov\\Tarkov.csproj",
+        "projectUniqueName": "e:\\Tarkov\\Tarkov.csproj",
         "projectName": "Tarkov",
-        "projectPath": "E:\\Tarkov\\Tarkov.csproj",
+        "projectPath": "e:\\Tarkov\\Tarkov.csproj",
         "packagesPath": "C:\\Users\\KrypticAL\\.nuget\\packages\\",
-        "outputPath": "E:\\Tarkov\\obj\\",
+        "outputPath": "e:\\Tarkov\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\KrypticAL\\AppData\\Roaming\\NuGet\\NuGet.Config"
